@@ -1,0 +1,50 @@
+package com.qianye.drools.drl.tenant.idsfas23
+import com.qianye.drools.parser.IntegerParser
+import com.qianye.drools.model.EvaluateResult
+
+global EvaluateResult $evaluateResult
+
+rule "cpu预警阈值"
+  salience 10
+  lock-on-active true
+when
+IntegerParser(attributeName=="cpu" && attributeValue>70)
+then
+$evaluateResult.setRuleCode("eyghfdrb");
+$evaluateResult.setResult("alarming");
+
+end
+
+rule "内存预警阈值"
+  salience 10
+  lock-on-active true
+when
+IntegerParser(attributeName=="内存" && attributeValue>70)
+then
+$evaluateResult.setRuleCode("gsgchrdg");
+$evaluateResult.setResult("alarming");
+
+end
+
+rule "磁盘预警阈值"
+  salience 10
+  lock-on-active true
+when
+IntegerParser(attributeName=="磁盘" && attributeValue>80)
+then
+$evaluateResult.setRuleCode("dngjytdx");
+$evaluateResult.setResult("alarming");
+
+end
+
+rule "qps预警阈值"
+  salience 10
+  no-loop true
+  lock-on-active true
+when
+IntegerParser(attributeName=="qps上限" && attributeValue>50)||IntegerParser(attributeName=="qps 下限" && attributeValue<5)
+then
+$evaluateResult.setRuleCode("nfhhtrlh");
+$evaluateResult.setResult("alarming");
+
+end

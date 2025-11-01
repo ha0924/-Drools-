@@ -1,0 +1,3 @@
+-- create user 'drools'@'%' identified by '123456'
+-- GRANT ALL PRIVILEGES ON drools.* TO 'drools'@'%' WITH GRANT OPTION;
+-- FLUSH PRIVILEGES;
